@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>API Documentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>📘 API Docs</h2>
+    <ul>
+      <li onclick="showSection('intro')">Introduction</li>
+      <li onclick="showSection('auth')">Authentication</li>
+      <li onclick="showSection('users')">Users API</li>
+      <li onclick="showSection('posts')">Posts API</li>
+      <li onclick="showSection('errors')">Error Codes</li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    
+    <!-- Introduction -->
+    <section id="intro" class="doc-section active">
+      <h1>Welcome to the API Documentation</h1>
+      <p>
+        This documentation helps developers understand how to use our REST API.
+        It includes endpoint details, request formats, and example responses.
+      </p>
+    </section>
+
+    <!-- Authentication -->
+    <section id="auth" class="doc-section">
+      <h1>Authentication</h1>
+      <p>All API requests require an API key.</p>
+
+      <div class="code-block">
+        <pre>
+Authorization: Bearer YOUR_API_KEY
+        </pre>
+      </div>
+    </section>
+
+    <!-- Users API -->
+    <section id="users" class="doc-section">
+      <h1>Users API</h1>
+
+      <h3>GET /api/users</h3>
+      <p>Fetch all users.</p>
+
+      <div class="code-block">
+        <pre>
+GET https://api.example.com/api/users
+        </pre>
+      </div>
+
+      <h4>Response</h4>
+      <div class="code-block">
+        <pre>
+[
+  {
+    "id": 1,
+    "name": "Dhanyata",
+    "email": "dhanyata@example.com"
+  }
+]
+        </pre>
+      </div>
+    </section>
+
+    <!-- Posts API -->
+    <section id="posts" class="doc-section">
+      <h1>Posts API</h1>
+
+      <h3>POST /api/posts</h3>
+      <p>Create a new post.</p>
+
+      <h4>Request Body</h4>
+      <div class="code-block">
+        <pre>
+{
+  "title": "My First Post",
+  "content": "Hello API World"
+}
+        </pre>
+      </div>
+
+      <h4>Response</h4>
+      <div class="code-block">
+        <pre>
+{
+  "id": 101,
+  "message": "Post created successfully"
+}
+        </pre>
+      </div>
+    </section>
+
+    <!-- Errors -->
+    <section id="errors" class="doc-section">
+      <h1>Error Codes</h1>
+
+      <table>
+        <tr>
+          <th>Status Code</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>400</td>
+          <td>Bad Request</td>
+        </tr>
+        <tr>
+          <td>401</td>
+          <td>Unauthorized</td>
+        </tr>
+        <tr>
+          <td>404</td>
+          <td>Not Found</td>
+        </tr>
+        <tr>
+          <td>500</td>
+          <td>Server Error</td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
